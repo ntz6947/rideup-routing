@@ -1,0 +1,17 @@
+services:
+  valhalla:
+    image: ghcr.io/gis-ops/docker-valhalla/valhalla:latest
+    container_name: rideup_router
+    ports:
+      - "127.0.0.1:8002:8002"
+    volumes:
+      - ./custom_files:/custom_files
+    environment:
+      - force_rebuild=false
+      - build_elevation=false
+    # הוסף את החלק הזה:
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
+    restart: always
